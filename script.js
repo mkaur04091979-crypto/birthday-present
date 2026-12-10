@@ -71,7 +71,19 @@ for (let i = 0; i < 30; i++) {
 
     const paragraph = document.getElementById('paragraph');
 
-    const text = `Sometimes, the most unexpected people end up becoming some of the most important ones. I never thought that a random meeting on Instagram would turn into such a lovely friendship. Somehow, you went from being a stranger to someone whose presence genuinely makes my days better. You're not just my favourite junior, you're someone I genuinely appreciate and feel lucky to have met. I hope you never doubt how special you are, how much you deserve happiness, and how many beautiful things life still has waiting for you. Keep being your chaotic, wonderful self, Jassu. I hope this year gives you countless reasons to smile, memories worth keeping, and people who remind you how precious you are. Happy birthday once again! ❤️`;
+    const text = `It's honestly funny how some of the nicest friendships begin with the most ordinary things. Ours started with something as simple as you asking me where the gift shop was, and me telling you that it was in Gali No. 5. That was our very first interaction, somewhere around Mother's Day. At that point, neither of us probably had any idea that such a small encounter would eventually turn into a friendship like this. Later, I happened to see you at school, and then your Snapchat request came through. I remember telling you that I had met you before, when you asked me about the gift shop around Mother's Day. It's such a small memory, but somehow it's the beginning of a story that I genuinely love looking back at.
+
+After that, we started talking more on Snapchat. Initially, it was just conversations, getting to know each other and finding little things to talk about. Then I got to know about your art, and that opened up another little part of our friendship. You showed me your artwork, I showed you mine, and honestly, I really liked seeing what you created. It's always nice meeting someone who shares an interest in something you genuinely enjoy yourself. We started sharing more, talking more and slowly became comfortable enough to be our usual talkative selves. One conversation turned into another, and before we knew it, the friendship had grown into something much more meaningful than that first interaction.
+
+And look at us now. Who would've thought that a simple question about a gift shop would eventually lead to you becoming my junior best friend? From being two people who barely knew each other to sharing conversations, interests and little moments, it's been such a lovely journey. Sometimes I wonder how many friendships we might miss if those random little interactions never happened. Imagine if I hadn't been there that day, or if you hadn't asked me that question. We might have just remained two people who occasionally crossed paths at school without ever knowing what a lovely friendship could have developed.
+
+I'm genuinely glad that things happened the way they did. I'm glad your Snapchat request came through, glad we started talking, glad we discovered our shared love for art and, most importantly, glad that a random encounter turned into a friendship I get to appreciate today. I hope we continue making memories, sharing our artwork, having endless conversations and finding new reasons to laugh at the most random things. I hope that whenever we look back at these pictures, we'll remember not just how we looked, but all the little moments and conversations behind them.
+
+And Shreya, I hope this birthday brings you happiness that lasts far beyond the day itself. I hope you keep creating beautiful things, keep exploring your talents, keep growing and never stop being the person you are. There are so many experiences waiting for you, so many memories yet to be made and so many chapters of life you haven't even opened yet.
+
+Here's to the girl who once asked me where the gift shop was in Gali No. 5, and somehow ended up becoming my junior best friend. Who knew one little question could lead to so many memories?
+
+Happy birthday, Shreya. I'm really glad our paths crossed. ❤️`;
 
     const words = text.split(' ');
 
@@ -82,7 +94,7 @@ for (let i = 0; i < 30; i++) {
         if (index < words.length) {
 
             paragraph.textContent += words[index] + ' ';
-
+            paragraph.scrollTop = paragraph.scrollHeight;
             index++;
 
         } 

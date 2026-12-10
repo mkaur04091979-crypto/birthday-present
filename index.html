@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Happy Birthday Jassu</title>
-
+    <title>Happy Birthday Shreya</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <style>
@@ -24,62 +22,50 @@ canvas{
     display:block;
 }
 </style>
-</head>
 
 <body>
 <canvas id="gl"></canvas>
+
 <div id="page2">
-
     <div class="photo-row">
-
         <div class="photo">
-            <span>🖼️</span>
-            <div class="error">ERROR 404</div>
-            PIC NOT FOUND
+            <img src="images/shreya1.png">
         </div>
 
         <div class="photo">
-            <span>🖼️</span>
-            <div class="error">ERROR 404</div>
-            PIC NOT FOUND
+            <img src="images/shreya2.png">
         </div>
 
         <div class="photo">
-            <span>🖼️</span>
-            <div class="error">ERROR 404</div>
-            PIC NOT FOUND
+            <img src="images/shreya3.png">
         </div>
-
     </div>
 
     <div class="panda">🐼</div>
 
     <div class="message">
-        There is no photo to put right now...
+        There is no photo with you to put right now...
         <br><br>
         But in some years, there will be 100s to put and save. ❤️
     </div>
-
 </div>
+
 <div id="page3">
-
     <div id="heartContainer"></div>
-
     <div id="paragraph"></div>
-
     <div id="blackBall"></div>
 
     <div id="finalMessage">
-        HAPPY BIRTHDAY ONCE AGAINNN JASSUUU! ❤️🎀
+        HAPPY BIRTHDAY ONCE AGAINNN SHREYA! ❤️🎀
     </div>
 
     <div id="ribbons"></div>
-
 </div>
-<script>
 
+<script>
 const TAU = Math.PI * 2;
 const cv = document.getElementById('gl');
+
 const gl = cv.getContext('webgl', {
     antialias:true,
     alpha:false,
@@ -135,14 +121,12 @@ function put(arr,p,c,v,seed,flag){
 function frame(center,axis){
 
     const Z = norm(axis);
-
     let X = cross([0,1,0],Z);
 
     if(Math.hypot(...X)<1e-3)
         X=[1,0,0];
 
     X=norm(X);
-
     const Y=cross(Z,X);
 
     return {
@@ -162,7 +146,7 @@ function frame(center,axis){
 
 function petalSurface(o){
 
-    const N=140;
+    const N=100;
     const R=new Float32Array(N+1);
     const Zt=new Float32Array(N+1);
     const PH=new Float32Array(N+1);
@@ -496,7 +480,7 @@ function addStamens(fr,L){
             return [ca*r,sa*r,z];
         };
 
-        for(let k=0;k<520;k++){
+        for(let k=0;k<280;k++){
 
             const t=rand();
             const p=at(t);
@@ -533,7 +517,7 @@ function addStamens(fr,L){
 
         const side=norm(cross(ax,[ca,sa,0.3]));
 
-        for(let k=0;k<(pist?160:420);k++){
+        for(let k=0;k<(pist?100:220);k++){
 
             const s=rnd(-1,1);
             const th=rnd(0,TAU);
@@ -565,7 +549,7 @@ function addLily(center,axis,L,opts={}){
     const base=rnd(0,TAU);
     const droop=!!opts.wilt;
 
-    const n=opts.n||15000;
+    const n=opts.n||8500;
 
     for(let k=0;k<2;k++){
         for(let i=0;i<3;i++){
@@ -608,8 +592,8 @@ function addLeaf(origin,axis,az,L){
             ph:rnd(0,TAU)
         },
         'leaf',
-        6500,
-        160
+        3500,
+        100
     );
 }
 
@@ -617,7 +601,7 @@ function addBud(center,axis,L){
 
     const fr=frame(center,axis);
 
-    for(let i=0;i<9000;i++){
+    for(let i=0;i<5000;i++){
 
         const s=rand();
         const th=rnd(0,TAU);
@@ -683,7 +667,7 @@ function addBud(center,axis,L){
 
 function addStem(a,ctrl,b,rad){
 
-    for(let i=0;i<4200;i++){
+    for(let i=0;i<1800;i++){
 
         const t=rand();
         const m=1-t;
@@ -767,7 +751,7 @@ function buildScene(){
 
     addLily(wilt.c,wilt.a,wilt.L,{
         wilt:true,
-        n:9000
+        n:5500
     });
 
     for(const f of F)
@@ -787,7 +771,7 @@ function buildScene(){
 
     let made=0,guard=0;
 
-    while(made<6000&&guard++<200000){
+    while(made<2500&&guard++<100000){
 
         const a=surfSamples[rand()*surfSamples.length|0];
 
@@ -841,14 +825,14 @@ function makeTextTargets(){
     x.font='bold 112px Arial, sans-serif';
 
     x.fillText(
-        'HAPPY BIRTHDAY JASSU',
+        'HAPPY BIRTHDAY SHREYA',
         800,285,1480
     );
 
     x.font='600 48px Arial, sans-serif';
 
     x.fillText(
-        'the friend who met me randomly on Insta',
+        'the friend who met me randomly',
         800,425,1480
     );
 
@@ -942,11 +926,11 @@ void main(){
 
     vec3 p=mix(aPos,aTarget,uMorph);
 
-    p+=0.045*flow(p,uT);
+    p+=0.025*flow(p,uT);
 
-    p+=0.012*flow(p*3.7+4.0,uT*1.9);
+    p+=0.006*flow(p*3.7+4.0,uT*1.9);
 
-    p+=0.0035*vec3(
+    p+=0.0018*vec3(
         sin(uT*2.3+s*90.0),
         cos(uT*2.9+s*70.0),
         sin(uT*1.7+s*50.0)
@@ -1116,7 +1100,7 @@ let W,H,DPR;
 
 function resize(){
 
-    DPR=Math.min(window.devicePixelRatio||1,2);
+    DPR=Math.min(window.devicePixelRatio||1,1.25);
 
     W=innerWidth;
     H=innerHeight;
@@ -1230,7 +1214,6 @@ function frameLoop(now){
     const asp=cv.width/cv.height;
 
     gl.depthMask(true);
-
     gl.clearColor(0,0,0,1);
 
     gl.clear(
@@ -1276,7 +1259,6 @@ function frameLoop(now){
 
     gl.uniform1f(U.uAlpha,1);
     gl.uniform1f(U.uBias,0);
-
     gl.uniform1f(U.uMorph,morph);
 
     bind(B.pts);
@@ -1335,11 +1317,8 @@ function frameLoop(now){
 requestAnimationFrame(frameLoop);
 
 </script>
-</script>
 
 <script src="script.js"></script>
 
-</body>
-</html>
 </body>
 </html>
