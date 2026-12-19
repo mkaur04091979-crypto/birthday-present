@@ -318,3 +318,15 @@ body {
 .photo img:hover {
     transform: scale(1.08);
 }
+
+
+/* 4 photos fit on phones */
+.photo-row { flex-wrap: wrap; justify-content: center; gap: 10px; }
+.photo { width: clamp(70px, 21vw, 150px); height: clamp(88px, 26vw, 180px); }
+
+/* keep the line breaks typed in the page 3 paragraph */
+#paragraph { white-space: pre-line; }
+
+/* centre the black ball properly */
+#blackBall.appear { transform: translate(-50%, -50%) scale(1); }
+#blackBall.burst  { transform: translate(-50%, -50%) scale(35); }

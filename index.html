@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday Shreya</title>
+    <title>Happy Birthday Bhumi</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <style>
@@ -29,15 +29,19 @@ canvas{
 <div id="page2">
     <div class="photo-row">
         <div class="photo">
-            <img src="shreya1.png">
+            <img src="BHUMI 1.png">
         </div>
 
         <div class="photo">
-            <img src="shreya2.png">
+            <img src="BHUMI 2.png">
         </div>
 
         <div class="photo">
-            <img src="shreya3.png">
+            <img src="BHUMI 3.png">
+        </div>
+
+        <div class="photo">
+            <img src="BHUMI 4.png">
         </div>
     </div>
 
@@ -56,10 +60,11 @@ canvas{
     <div id="blackBall"></div>
 
     <div id="finalMessage">
-        HAPPY BIRTHDAY ONCE AGAINNN SHREYA! ❤️🎀
+        HAPPY BIRTHDAY ONCE AGAINNN BHUMI! ❤️🎀
     </div>
 
     <div id="ribbons"></div>
+
 </div>
 
 <script>
@@ -807,12 +812,18 @@ buildScene();
 // BIRTHDAY TEXT TARGETS
 // ======================================
 
-function makeTextTargets(){
+// size of the text in world units (used to fit it on screen)
+let TEXT_INFO={halfX:2.5,yMin:-1,yMax:1};
+
+// tall screens (phones) get a stacked layout
+let textPortrait=innerWidth/innerHeight<1.3;
+
+function makeTextTargets(portrait){
 
     const c=document.createElement('canvas');
 
-    c.width=1600;
-    c.height=900;
+    c.width=portrait?1000:1600;
+    c.height=portrait?1600:900;
 
     const x=c.getContext('2d');
 
@@ -822,35 +833,56 @@ function makeTextTargets(){
     x.textBaseline='middle';
     x.fillStyle='#ffffff';
 
-    x.font='bold 112px Arial, sans-serif';
+    const cx=c.width/2;
 
-    x.fillText(
-        'HAPPY BIRTHDAY SHREYA',
-        800,285,1480
-    );
+    if(portrait){
 
-    x.font='600 48px Arial, sans-serif';
+        x.font='bold 170px Arial, sans-serif';
 
-    x.fillText(
-        'the friend who met me randomly',
-        800,425,1480
-    );
+        x.fillText('HAPPY',cx,420,900);
+        x.fillText('BIRTHDAY',cx,610,900);
+        x.fillText('BHUMI',cx,800,900);
 
-    x.fillText(
-        'and became my fav one',
-        800,515,1480
-    );
+        x.font='600 46px Arial, sans-serif';
 
-    x.fillText(
-        'my most precious junior BSF',
-        800,605,1480
-    );
+        x.fillText('the friend who met me randomly',cx,1000,900);
+        x.fillText('and became my fav one',cx,1080,900);
+        x.fillText('my most precious junior BSF',cx,1160,900);
+
+    }else{
+
+        x.font='bold 112px Arial, sans-serif';
+
+        x.fillText(
+            'HAPPY BIRTHDAY BHUMI',
+            800,285,1480
+        );
+
+        x.font='600 48px Arial, sans-serif';
+
+        x.fillText(
+            'the friend who met me randomly',
+            800,425,1480
+        );
+
+        x.fillText(
+            'and became my fav one',
+            800,515,1480
+        );
+
+        x.fillText(
+            'my most precious junior BSF',
+            800,605,1480
+        );
+    }
 
     const pixels=x.getImageData(
         0,0,c.width,c.height
     ).data;
 
     const spots=[];
+
+    let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
 
     for(let py=0;py<c.height;py+=3){
 
@@ -860,9 +892,27 @@ function makeTextTargets(){
                 pixels[(py*c.width+px)*4+3]>100
             ){
                 spots.push([px,py]);
+
+                if(px<minX)minX=px;
+                if(px>maxX)maxX=px;
+                if(py<minY)minY=py;
+                if(py>maxY)maxY=py;
             }
         }
     }
+
+    // pixels per world unit (same as the original text size)
+    const PX=1600/5.45;
+    const PY=900/3.15;
+
+    TEXT_INFO={
+        halfX:Math.max(
+            Math.abs(minX-cx),
+            Math.abs(maxX-cx)
+        )/PX,
+        yMin:(c.height/2-maxY)/PY,
+        yMax:(c.height/2-minY)/PY
+    };
 
     const out=[];
 
@@ -872,8 +922,8 @@ function makeTextTargets(){
             (rand()*spots.length)|0
         ];
 
-        const tx=(spot[0]/c.width-0.5)*5.45;
-        const ty=(0.5-spot[1]/c.height)*3.15;
+        const tx=(spot[0]-cx)/PX;
+        const ty=(c.height/2-spot[1])/PY;
         const tz=rnd(-0.07,0.07);
 
         out.push(
@@ -885,7 +935,7 @@ function makeTextTargets(){
     return out;
 }
 
-const PTS_MORPH=makeTextTargets();
+let PTS_MORPH=makeTextTargets(textPortrait);
 
 
 // ======================================
@@ -900,7 +950,7 @@ attribute vec2 aSF;
 uniform mat3 uR;
 
 uniform float
-uT,uF,uAsp,uPs,uAlpha,uBias,uHair,uMorph;
+uT,uF,uAsp,uPs,uAlpha,uBias,uHair,uMorph,uTS;
 
 varying vec4 vC;
 
@@ -924,7 +974,8 @@ void main(){
     float s=aSF.x;
     float tip=aSF.y;
 
-    vec3 p=mix(aPos,aTarget,uMorph);
+    vec3 tgt=vec3(aTarget.xy*uTS,aTarget.z);
+    vec3 p=mix(aPos,tgt,uMorph);
 
     p+=0.025*flow(p,uT);
 
@@ -1012,7 +1063,7 @@ const U={};
 
 for(const n of [
     'uR','uT','uF','uAsp','uPs',
-    'uAlpha','uBias','uHair','uMorph'
+    'uAlpha','uBias','uHair','uMorph','uTS'
 ]){
     U[n]=gl.getUniformLocation(prog,n);
 }
@@ -1109,6 +1160,19 @@ function resize(){
     cv.height=H*DPR;
 
     gl.viewport(0,0,cv.width,cv.height);
+
+    // switch text layout when going portrait <-> landscape
+    const wantPortrait=W/H<1.3;
+
+    if(wantPortrait!==textPortrait){
+
+        textPortrait=wantPortrait;
+
+        gl.deleteBuffer(B.pts.b);
+
+        PTS_MORPH=makeTextTargets(textPortrait);
+        B.pts=buf(PTS_MORPH,14);
+    }
 }
 
 addEventListener('resize',resize);
@@ -1233,10 +1297,23 @@ function frameLoop(now){
     gl.uniform1f(U.uT,t);
     gl.uniform1f(U.uAsp,asp);
 
-    gl.uniform1f(
-        U.uF,
-        Math.min(6/2.0,6*asp/1.8)
+    const FOV=Math.min(6/2.0,6*asp/1.8);
+
+    gl.uniform1f(U.uF,FOV);
+
+    // shrink the text just enough to stay inside the screen
+    const LIMIT=0.78;
+
+    const fitX=LIMIT/(TEXT_INFO.halfX*FOV/(asp*6));
+
+    const fitY=LIMIT/(
+        Math.max(
+            Math.abs(TEXT_INFO.yMax+0.22),
+            Math.abs(TEXT_INFO.yMin+0.22)
+        )*FOV/6
     );
+
+    gl.uniform1f(U.uTS,Math.min(1,fitX,fitY));
 
     gl.uniform1f(
         U.uPs,

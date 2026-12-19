@@ -71,21 +71,43 @@ for (let i = 0; i < 30; i++) {
 
     const paragraph = document.getElementById('paragraph');
 
-    const text = `It's honestly funny how some of the nicest friendships begin with the most ordinary things. Ours started with something as simple as you asking me where the gift shop was, and me telling you that it was in Gali No. 5. That was our very first interaction, somewhere around Mother's Day. At that point, neither of us probably had any idea that such a small encounter would eventually turn into a friendship like this. Later, I happened to see you at school, and then your Snapchat request came through. I remember telling you that I had met you before, when you asked me about the gift shop around Mother's Day. It's such a small memory, but somehow it's the beginning of a story that I genuinely love looking back at.
+    const text = `BHUMMMIIIIII heeewwwwllllooowwwwwwww bhaiiiii 
+    KAIIICHIII HAIIIII MERAAA PYARAAAA BHAIIIIIIIIIII 🪷💕
+    KYAA KARRR RAHII HAIIIIIIIIIII😋😋😋 
+    HAA MERKO PATA HAI 12 BAJRE HAIIII PHRI BHI BATAAAA BAUNIII 😒😒
+    AAAJJJJ!!!! TOOOOOOOO BHAIII KAAA BIRTHDAYYY HAIII!!!!!!!! YAYYYYYYYYYY 😜🎉🎉🎉
+    PARTTYYYY TOO TERIII MARJII BIROOOOOO 💕
+    PEHLEE TU YELEEEEEE " VIRTUALLL HUGGGG 🫂
+    REAL WALIIII BHI DUNGA BUT NOT SOONNNN HEHEHE😼😼
+    ANDD BHAIII GENUINELYYY LOVE YOU SOO MUCHHHH HAIIIIIIII🪷🪷🪷
+    LIKEEEE I NEEVRR THOUGHTTT KII EKKK BUTTERFLY KEE PER JITTIII KOII DANDI AYEGIII AUR ITTI ACHI DOST BAN JAYEGII MERIIIII 
+    LITERALLYYYYYY 
+    SOOOO SOOOOOO SOOOOOO GLADDDDDDDD TUU MERIIIII DOSTTT HAIIIIIIIII💕💕💕💕
+    ANDD BHAIIIII AMM PROUDDD OF YOUUUU BHAIIIIII LIKEEEEE YOUU DOOO GREATTTTT ACCORDINGG TO YOURR HOUSEHOLDDDD 
+    MUMMY NE JIS DIN BATAYA THAA KIII GHRPE KYA HOTA HAI TEREE 
+    USDINNN ALAG HI PLACE BAN GAYII TERI DIL MEEE 
+    KII NOO BROOO 
+    ISKO DIKHAUNGAA KIII BAHARRR LOGG ACHEE HOTE HAIII 
+    AND THENNN BROO SISSS KAAAA SILSILAAA SHURUUU HUAAAAA 
+    MAAFF KARIOO BHENN TERKO TANGG KRTA HUUU 
+    LEKINNN MAJAAA ATA HAIIIII HONESTLYYYYYY😋😋😋 TEREEE AMRNEEE PE LGTII HAII NIIII MAJAAA AUR AA JATA HAIIIII 
+    MERPE ABHI BHI NOTEDD DOWNN HAII HEMKUNDDD SAHIBBB 
+    DONOOO BHAII CHALENGEEE SAATH MEEEEE 
+    I REMEBERRRR JB MENE KAHA THA TB TU BOLI THI MERKO BHI JANA HAIIIII 
+    DONOOO BHAII CHALENGEEEE SAAATHHH MEEEEE 
+    GHUMENNGEEE PHIRENGEE NACHEEENGEEEEE GAYEEEENGGGEEEE AISHHH KARENGEEEEE
+    NGLLLLLL I BEEE SOOO HAPPYYY TOOO BEEE WITH YOUUU LIKEE IFFF WE DONT EVEENN SPEAKK NAYTHINGG ORRR TALKKK ILLL STILLL ENJOYYY BEING AROUNDD YOUUUUU ORRRR YOUUU BEING AROUNDDDD MEEEE 
+    GENUINELYYYYYYY ANDDD BIROOOOOO DHYANANNNNNN RAKHHHH APNAAAAAAAAAAA 
+    MERPEE ITTTAAA KUCHH TO HAII NII BHAIII DENEE KOO BUT I PROMISEEEEE EKKK DINNN SBB LE LIOOO JO CHAHIYEEEE 
+    BSS JBB ME KAHUUU TB BHAAG JAIOO THIKK HAII AUR TEZ BHAGIOOOO NII TOO CHANTEE PADENGEEEE BAHUTT SAREEEE DONOO KOOO MERKOOT OO LAGEGII NIII BUTTT TERII IMLII KI CHUTNEY BN JAYEGII 
+    TAKEEE CAREEEE MERAA PYAAARAAA BHAIIIIII 
+    SWEEETTT DREAMMMMMSSSSS
+    GOOODDDDDD NIGHTTTTTTTT MERAAAAA BHAAAIIIIII 
+    LOVEEEEE YOUUUUUUUUUUUUUUUUU BIROOOOOOOOOOO MERAAAAA BHAIIIIIIIIIIIIIIIIIIIIIII 🪷💕💕💕💕💕
+    abhi terse hi baat kr rha tha too padh liooo baunii yaad seeee 
+    baaki help tooo kar dunga bhaiiiiii YAYYYYYYYYYYYYYYYYYYYYYYYY!!!!!!!!!!!!!!!!!!!!!1`;
 
-After that, we started talking more on Snapchat. Initially, it was just conversations, getting to know each other and finding little things to talk about. Then I got to know about your art, and that opened up another little part of our friendship. You showed me your artwork, I showed you mine, and honestly, I really liked seeing what you created. It's always nice meeting someone who shares an interest in something you genuinely enjoy yourself. We started sharing more, talking more and slowly became comfortable enough to be our usual talkative selves. One conversation turned into another, and before we knew it, the friendship had grown into something much more meaningful than that first interaction.
-
-And look at us now. Who would've thought that a simple question about a gift shop would eventually lead to you becoming my junior best friend? From being two people who barely knew each other to sharing conversations, interests and little moments, it's been such a lovely journey. Sometimes I wonder how many friendships we might miss if those random little interactions never happened. Imagine if I hadn't been there that day, or if you hadn't asked me that question. We might have just remained two people who occasionally crossed paths at school without ever knowing what a lovely friendship could have developed.
-
-I'm genuinely glad that things happened the way they did. I'm glad your Snapchat request came through, glad we started talking, glad we discovered our shared love for art and, most importantly, glad that a random encounter turned into a friendship I get to appreciate today. I hope we continue making memories, sharing our artwork, having endless conversations and finding new reasons to laugh at the most random things. I hope that whenever we look back at these pictures, we'll remember not just how we looked, but all the little moments and conversations behind them.
-
-And Shreya, I hope this birthday brings you happiness that lasts far beyond the day itself. I hope you keep creating beautiful things, keep exploring your talents, keep growing and never stop being the person you are. There are so many experiences waiting for you, so many memories yet to be made and so many chapters of life you haven't even opened yet.
-
-Here's to the girl who once asked me where the gift shop was in Gali No. 5, and somehow ended up becoming my junior best friend. Who knew one little question could lead to so many memories?
-
-Happy birthday, Shreya. I'm really glad our paths crossed. ❤️`;
-
-    const words = text.split(' ');
+    const words = text.split(' ').filter(w => w !== '');
 
     let index = 0;
 
